@@ -92,4 +92,17 @@ function addReport() {
   });
 }
 
+// Visit counts come from Vercel Web Analytics: no cookies, no personal profile. The script only exists on Vercel
+// (and only once Analytics is switched on for the project), so it is skipped on a local machine.
+function addAnalytics() {
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || document.querySelector('script[data-vercel-analytics]')) return;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const script = document.createElement('script');
+  script.defer = true;
+  script.src = '/_vercel/insights/script.js';
+  script.dataset.vercelAnalytics = '';
+  document.head.appendChild(script);
+}
+
+addAnalytics();
 if (!admin) { addBar(); addReport(); }
